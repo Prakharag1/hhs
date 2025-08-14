@@ -1,0 +1,300 @@
+GRPA 1A
+
+script() {
+awk -F, '{print $1}' marks.csv
+
+}
+
+
+
+GRPA 1B
+
+script() {
+awk -F, 'length($0)>20{print $1}' marks.csv
+}
+
+
+
+
+GRPA 1C
+
+script(){ echo '
+
+BEGIN{
+ FS=",";
+ sum=0;
+}
+{
+ sum=sum+NF;
+}
+END{
+ print sum;
+}
+
+' >yourScript.awk
+awk -f yourScript.awk marks.csv
+}
+
+
+
+
+GRPA 1D
+
+script(){ echo '
+BEGIN{
+ FS=",";
+ sum=0;
+}
+/^[0-9].*[0-9]$/{
+ print $0;
+ sum=sum+1;
+}
+END{
+ print sum;
+}
+' >yourScript.awk
+awk -f yourScript.awk marks.csv
+}
+
+
+
+
+GRPA 2
+
+eof="EOF"
+while read file; do
+  if [[ $file =~ $eof ]]; then
+    break
+  fi
+  while read line; do
+    if [[ $line =~ $eof ]]; then 
+      break
+    fi
+    echo $line >>$file
+  done
+done
+######### Driver code ends here
+
+######### Script starts here
+for file in *.c; do
+  awk '
+
+
+    BEGIN {
+      flag=0;
+    }
+
+    {
+      if (length($0)>50) flag=1;
+    }
+
+    END {
+      if (flag==1) print FILENAME;
+    }
+
+  ' $file
+done
+
+
+
+GRPA 3
+
+myCount(){
+filename=${@: -1}
+
+while getopts "wlns:" options; do
+  case "${options}" in
+    s)
+      str=${OPTARG}
+      grep $str $filename | awk "END{print NR}"
+      ;;
+    w)
+      awk "BEGIN{c=0} {c+=NF} END{print c}" $filename
+      ;;
+    l)
+      awk "END{print NR}" $filename 
+      ;;
+    n)
+      awk "BEGIN{c=0} /^[[:digit:]]+$/{c++} END{print c}" $filename
+      ;;
+    *)
+      echo "ERROR"
+      ;;
+  esac
+done
+
+}
+
+
+
+
+GRPA 4
+
+script(){ echo '
+BEGIN{  
+	FS = ","
+} 
+
+{
+	EID = $1
+	Gender= $4
+	if (Gender ~ /Female/) {
+		print EID"@xyz.com"
+        }
+}
+' >yourScript.awk
+awk -f yourScript.awk EmployeeDetails.csv
+}
+
+
+
+
+GRPA 5
+
+script() { 
+sed -e "/[[:alnum:]+](.*)[[:space:]]*{/i # START FUNCTION" \
+    -e "/^[[:space:]]*}/a # END FUNCTION" functions.sh
+
+}
+
+
+
+GRPA 6
+
+script() { echo '
+BEGIN{
+  FS = ",";
+}
+{
+  if (NR == 1)
+  {
+    lowc=int($3);
+    count =0;
+    name[count] = $2;
+    next;
+  }
+  Name = $1;
+  leave = $3;
+  if (leave < lowc)
+  {
+    lowc = leave;
+    delete name;
+    count = 0;
+    name[count] = $2;
+  }
+  else if (leave == lowc)
+  {
+    count++; name[count] = $2
+  }
+}
+
+END{
+  for (i=0; i<=count; i++)
+  {
+    print name[i];
+  }
+}
+
+
+' > yourScript.awk
+awk -f yourScript.awk EmployeeDetails.csv
+}
+
+
+
+
+
+GRPA 7
+
+echo '
+#!/usr/bin/sed -f
+1 i\# Copyright IITM 2022
+$ a\# Copyright IITM 2022
+/[[:alnum:]+](.*)[[:space:]]*{/i\# START FUNCTION
+/^[[:space:]]*}/a\# END FUNCTION
+s/background_sleep/inactive_sleep/g
+/\bactive_sleep/ i\# TODO:DEPRECATED
+10~9 i\####
+
+' | col > myscript.sed
+
+
+
+
+
+GRPA 8
+
+script () { echo '
+BEGIN{
+  FS = ","
+}
+
+{
+  if (NR == 1){
+    l1997 = 0; c1997 = 0; av1997 = 0;
+    l1998 = 0; c1998 = 0; av1998 = 0;
+    l1999 = 0; c1999 = 0; av1999 = 0;
+    l2000 = 0; c2000 = 0; av2000 = 0;
+  }
+  EID = $1;
+  leave = int($3);
+  # to obtain year from employee ID
+  year = int(substr(EID, 2, 4));
+  if (year == 1997)
+  {
+    l1997 = l1997 + leave; c1997++;}
+  else if (year == 1998)
+  {
+    l1998 = l1998 + leave; c1998++;}
+  else if (year == 1999)
+  {
+    l1999 = l1999 + leave; c1999++;}
+  else if (year == 2000)
+  {
+    l2000 = l2000 + leave; c2000++;}
+}
+
+END{
+  if (c1997 != 0)
+    {av1997 = l1997/c1997;}
+  if (c1998 != 0)
+    {av1998 = l1998/c1998;}
+  if (c1999 != 0)
+    {av1999 = l1999/c1999;}
+  if (c2000 != 0)
+    {av2000 = l2000/c2000;}
+  print (int(av1997))
+  print (int(av1998))
+  print (int(av1999))
+  print (int(av2000))
+}
+
+' >yourScript.awk
+awk -f yourScript.awk EmployeeDetails.csv
+}
+
+
+
+
+
+GRPA 9
+
+script() { echo '
+
+BEGIN {
+ FS = ",";
+}
+{
+  a = $2
+  b = $3
+  if (a ~ item) {
+    ans = b*n;
+    print ans;
+    exit;
+  }
+}
+
+
+' > yourScript.awk
+awk -v item=$1 -v n=$2 -f yourScript.awk groceries.csv
+}

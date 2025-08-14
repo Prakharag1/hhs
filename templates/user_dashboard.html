@@ -1,0 +1,105 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Homepage
+{% endblock %}
+{% block content %}
+    <h1>Welcome {{user.name}}</h1>
+    <p>HouseService is a platform where you can find houses, services, and professionals to help you find the perfect home or service.</p>
+    <div class="container">
+    <hr>
+  <h1>Book Your Service</h1>
+  <div class="row">
+    {% for service in services %}
+      <div class="col-md-4">
+        <div class="service-block" >
+          <h2>{{ service.Service_name }}</h2>
+          <p>Service ID: {{ service.Service_id }}</p>
+          <p>{{ service.Description }}</p>
+          <p>Price: {{ service.price }}</p>
+          <form action="{{ url_for('book_service', Service_id=service.Service_id) }}" method="POST">
+                    <button type="submit">Book</button>
+          </form>
+
+
+          
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+
+
+      <hr>
+      <h1>Service History</h1>
+  <table class="table table-striped">>
+        <thead>
+            <tr>
+                <th>Booking ID</th>
+                <th>Service</th>
+                <th>Booking Date</th>
+                <th>Professional Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+            <tr>
+                <td>{{ booking.booking_id }}</td>
+                <td>{{ booking.service_name }}</td>
+                <td>{{ booking.booking_date }}</td>
+                <td>{{ booking.professional_service_username }}</td>
+                <td>
+                <a href="{{ url_for('submit_feedback', booking_id=booking.booking_id) }}" class="btn btn-primary">Close</a>
+               
+                
+
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+  
+
+
+
+
+
+
+{% endblock %}
+{% block style %}
+<script>
+div {
+    line-height: 20px;
+    border: 1px ;
+    border: 1px solid #ddd;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 5 5 10px rgba(5, 5, 5, 0.1);
+}  
+.row {
+  line-height: 20px;
+    border: 1px ;
+    border: 1px solid #ddd;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 5 5 10px rgba(5, 5, 5, 0.1);
+  
+}
+
+.service-block h2 {
+  font-weight: bold;
+  margin-top: 0;
+}
+
+.service-block p {
+  margin-bottom: 10px;
+}
+h1 {    
+    text-align: center;
+    margin-top: 50px;
+}
+</script> 
+{% endblock %}

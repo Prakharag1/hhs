@@ -1,0 +1,45 @@
+<div class="navbar">
+<nav class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">HouseService</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav">
+        <!--render condition link if we login-->
+        {% if user%}
+          {{ user }}
+          <a class="nav-link" href="{{url_for('user_dashboard')}}">Home</a>
+          <a class="nav-link" href="{{url_for('logout')}}">Logout</a>
+          <a class="nav-link" href="{{url_for('cart')}}">Cart</a>
+          <a class="nav-link" href="{{url_for('profile')}}">Profile</a>
+        {% elif session.user_id == 1 %}
+      
+          <a class="nav-link" href="{{url_for('admin_dashboard')}}">Home</a>
+          <a class="nav-link" href="{{url_for('logout')}}">Logout</a>
+          <a class="nav-link" href="{{url_for('all_bookings')}}">All Bookings</a>
+          <a class="nav-link" href="{{url_for('approve_block')}}">A/B</a>
+        
+     
+
+          
+
+        {% else %}
+          <a class="nav-link active" aria-current="page" href="#">Home</a>
+          <a class="nav-link" href="{{url_for('index')}}">Login</a>
+          <a class="nav-link" href="{{url_for('logout')}}">Logout</a>
+          <a class="nav-link" href="{{url_for('register_1')}}">Register</a>
+         
+        {% endif %}      
+      </div>
+    </div>
+  </div>
+</nav>
+</div>
+<style>
+    .navbar{
+        width:100%;
+        padding:0px;
+    }
+</style>

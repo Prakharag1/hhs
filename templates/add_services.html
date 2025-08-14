@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Add services
+{% endblock %}
+
+{% block content %}
+    <h3>Adding service</h3>
+    <hr>
+    <div class="container my-5">
+        <form method="post">
+            <label for="Service_id" class = "form-label">Service_ID </label>
+                <input name="Service_id" placeholder="Service_id" type="integer" required >
+            </label>
+            <br>
+            <label for="Service_name" class = "form-label">Service_name
+                <input name="Service_name" placeholder="Service_name" type="text" required >
+            </label>
+            <br>
+            <label for="price" class = "form-label">Base Price
+                <input  name="price" placeholder="price" type="text" required>
+            </label>
+            <br>
+            <label for="Description" class = "form-label">Description
+                <input name="Description" placeholder="Description" type="text"  required>
+            </label>
+            <br>
+            <button  type="submit">Add</button>
+            </div>   
+        </form>
+    
+    
+{% endblock %}
+{% block style%}
+<style>
+    form {
+        align-items: center;
+        width: 50%;
+        margin: 0 auto;
+    }
+    h1{
+        margin-top: 50px;
+        text-align: center;
+    }
+</style>
+{% endblock %}

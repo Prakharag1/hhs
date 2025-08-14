@@ -1,0 +1,58 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    All-bookings
+{% endblock %}
+{% block content %}
+    <div class="container mt-5">
+        <h1>All Bookings</h1>
+        
+        <!-- Search Bar -->
+        <input id="searchInput" type="text" class="form-control mb-3" placeholder="Search...">
+        
+        <!-- Bookings Table -->
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>User ID</th>
+                    <th>User Name</th>
+                    <th>Service</th>
+                    <th>Professional</th>
+                    <th>Status</th>
+                    <th>Feedback</th>
+                    <th>Rating</th>
+                    <th>Booking Date</th>
+                </tr>
+            </thead>
+            <tbody id="bookingsTable">
+                {% for booking in bookings %}
+                <tr>
+                    <td>{{ booking.booking_id }}</td>
+                    <td>{{ booking.user_id }}</td>      
+                    <td>{{ booking.username}}</td>
+                    <td>{{ booking.service_name }}</td>
+                    <td>{{ booking.professional_service_username or 'N/A' }}</td>
+                    <td>{{ booking.status }}</td>
+                    <td>{{ booking.feedback or 'No Feedback' }}</td>
+                    <td>{{ booking.rating or 'Not Rated' }}</td>
+                    <td>{{ booking.booking_date }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
+{% block style %}
+    <!-- Search Script -->
+    <script>
+        $(document).ready(function() {
+            $("#searchInput").on("keyup", function() {
+                var value = $(this).val().toLowerCase();
+                $("#bookingsTable tr").filter(function() {
+                    $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+                });
+            });
+        });
+    </script>
+{% endblock %}

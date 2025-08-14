@@ -1,0 +1,72 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Register_professional
+{% endblock %}
+
+{% block content %}
+    <h3>Register using your credentials</h3>
+    <hr>
+    <div class="container my-5">
+        <form method="post" enctype='multipart/form-data'>
+            <label for="name" class = "form-label">Name
+                <input name="name" placeholder="name" type="text" required >
+            </label>
+            <br>
+            <label for="username" class = "form-label">Username
+                <input name="username" placeholder="Username" type="text" required >
+            </label>
+            <br>
+            <label for="username" class = "form-label">Password
+                <input  name="password" placeholder="Password" type="password" required>
+            </label>
+            <br>
+            <label for="phone" class = "form-label">Contact No.
+                <input name="phone" placeholder="phone" type="integer"  required>
+            </label>
+            <br>
+            <select class="form-select" name="service" id="service">
+                        <option selected>Select a task to assign: </option>
+                        {% for service in services %}
+                        <option name={{ service.Service_name }}>{{ service.Service_name }}</option>
+                        {% endfor %}
+                    </select>
+            
+           
+            
+    </select>
+            <br>
+            <label for="exp" class = "form-label">Experience
+                <input name="exp" placeholder="exp" type="integer"  required>
+            </label>
+            <br>
+            <label for="Description" class = "form-label">Description
+                <input name="Description" placeholder="Description" type="text" required >
+            </label>
+            <br>
+            <label for ="file" >Attach CV
+            <input name="file" type="file" required>
+            <br>
+            <br>
+            <button  type="submit">Log In</button>
+            </div>   
+        </form>
+    </div>
+{% endblock %}
+{% block style%}
+<style>
+    form {
+        align-items: center;
+        width: 50%;
+        margin: 0 auto;
+        text-align: center;
+    }
+    h1{
+        margin-top: 50px;
+        text-align: center;
+    }
+    h3{
+        margin-top: 50px;
+        text-align: center;
+</style>
+{% endblock %}

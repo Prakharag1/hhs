@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Homepage
+{% endblock %}
+{% block content %}
+    <h1>Welcome {{proff.name}} </h1>
+   
+    <p>HouseService is a platform where you can find houses, services, and professionals to help you find the perfect home or service.</p>
+    <p>Your task.</p>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Booking ID</th>
+                <th>Service</th>
+                <th>Username</th>
+                <th>Date_Requested</th>
+                <th>Status</th>
+                <th>Feedback</th>
+                <th>Rating</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for booking in bookings %}
+            <tr>
+                <td>{{ booking.booking_id }}</td>
+                <td>{{ booking.service_name }}</td>       
+                <td>{{ booking.username }}</td>
+                <td>{{ booking.booking_date }}</td>
+                <td>{{ booking.status }}</td>
+                <td>{{ booking.feedback if booking.status == "Closed" else "N/A" }}</td>
+                <td>{{ booking.rating if booking.status == "Closed" else "N/A" }}</td>
+                <td>
+                    {% if booking.status == "Closed" %}
+                        <span>Closed - No Actions</span>
+                    {% else %}
+
+                        <form action="{{ url_for('update_booking_status', booking_id=booking.booking_id) }}" method="post">
+                        <input type="hidden" name="booking_id" value="{{ booking.booking_id }}">
+                        <input type="submit" name="action" value="Accept">
+                        <input type="submit" name="action" value="Reject">
+            </form>
+            {% endif %}
+          </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

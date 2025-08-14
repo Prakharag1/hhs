@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Login_proffesional
+{% endblock %}
+
+{% block content %}
+    <h3>Login using your credentials</h3>
+    <hr>
+    <div class="container my-5">
+        <form method="post">
+            <label for="username" class = "form-label">Username
+                <input name="username" placeholder="Username" type="text">
+            </label>
+            <br>
+            <label for="username" class = "form-label">Password
+                <input  name="password" placeholder="Password" type="password">
+            </label>
+            <br>
+            <button  type="submit">Log In</button>
+            </div>   
+        </form>
+    </div>
+{% endblock %}
+{% block style%}
+<style>
+    form {
+        align-items: center;
+        width: 50%;
+        margin: 0 auto;
+        text-align: center;
+    }
+    h1{
+        margin-top: 50px;
+        text-align: center;
+    }
+    h3{
+        margin-top: 50px;
+        text-align: center;
+</style>
+{% endblock %}

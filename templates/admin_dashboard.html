@@ -1,0 +1,88 @@
+
+{% extends "layout.html" %}
+
+{% block title %}
+    Admin
+{% endblock %}
+{% block content %}
+    <h1 >Admin Dashboard </h1>
+    <div class = "heading">
+        <h2 class = "text-muted" >Services</h2>
+        <button  onclick="location.href = '/admin/add_service'" class = "btn btn-success">Add Service</a>
+    </div>
+
+    <!--Table shows alls services -->
+    <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Service ID</th>
+        <th>Service Name</th>
+        <th>Base Price</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for service in services %}
+        <tr>
+          <td>{{ service.Service_id }}</td>
+          <td>{{ service.Service_name }}</td>
+          <td>{{ service.price }}</td>
+          <td>
+            <a href="{{ url_for('edit_service', Service_id=service.Service_id) }}" class="btn btn-primary">Edit</a>
+            <a href="{{ url_for('delete_service', Service_id=service.Service_id) }}" class="btn btn-danger">Delete</a>
+          </td>
+      {% endfor %}
+    </tbody>
+  </table>
+  <hr>
+  <div class = "heading">
+    <h2 class = "text-muted" >Proffesionals</h2>
+    </div>
+    <!--Table shows alls proffesional -->
+        <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Username</th>
+        <th>Phone</th>
+        <th>Service_type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for proff in proffs %}
+        <tr>
+          <td>{{ proff.id }}</td>
+          <td>{{ proff.name }}</td>
+          <td>{{ proff.username }}</td>
+          <td>{{ proff.phone }}</td>
+          <td>{{ proff.service }}</td>
+          <td>{{ proff.Description }}</td>
+          
+      {% endfor %}
+    </tbody>
+  </table>
+
+{% endblock %}
+
+
+
+
+{% block style %}
+<style>
+    .heading {
+        display :flex;
+        margin-top: 30px;
+        justify-content: space-between;
+        align-items: center;
+    }
+    button{
+        text-align: right;
+    }
+h1 {    
+    text-align: center;
+    margin-top: 50px;
+}
+</style>
+{% endblock %}

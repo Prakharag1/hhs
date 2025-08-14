@@ -1,0 +1,61 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Cart
+{% endblock %}
+{% block content %}    
+<table class="table table-striped">>
+        <thead>
+            <tr>
+                <th>Booking ID</th>
+                <th>Service</th>
+                <th>Professional</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+            <tr>
+                <td>{{ booking.booking_id }}</td>
+                <td>{{ booking.service_name }}</td>
+                <td>
+                        <form method="POST">
+                        <input type="hidden" name="booking_id" value="{{ booking.booking_id }}">
+                        <select name="professional_service_username">
+                            <option value="">-- Select Professional --</option>
+                            {% for professional in service_professionals.get(booking.service_name, []) %}
+                                {% if professional.status != 'Rejected' %}
+                            <option value="{{ professional.username }}" {% if booking.professional_service_username == professional.username %}selected{% endif %}>
+                                {{ professional.name }}
+                            </option>
+                                {% endif %}
+                            {% endfor %}
+                        </select>
+                </td>
+        
+                <td>
+                    <button type="submit">Update</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endblock %}
+{% block style %}
+<style>
+    .heading {
+        display :flex;
+        margin-top: 30px;
+        justify-content: space-between;
+        align-items: center;
+    }
+    button{
+        text-align: right;
+    }
+h1 {    
+    text-align: center;
+    margin-top: 50px;
+}
+</style>
+{% endblock %}

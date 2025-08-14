@@ -1,0 +1,71 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    All-bookings
+{% endblock %}
+{% block content %}
+<div class="container mt-5">
+<input id="searchInput" type="text" class="form-control mb-3" placeholder="Search...">
+<table class="table table-bordered table-striped">
+  <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Username</th>
+        <th>Phone</th>
+        <th>Service_type</th>
+        <th>Description</th>
+        <th>Documents</th>
+        <th>Status</th>
+      <th>Actions</th>
+      
+    </tr>
+  </thead>
+  <tbody>
+    {% for professional in proffs %}
+ 
+    <tr>
+          <td>{{ professional.id }}</td>
+          <td>{{ professional.name }}</td>
+          <td>{{ professional.username }}</td>
+          <td>{{ professional.phone }}</td>
+          <td>{{ professional.service }}</td>
+          <td>{{ professional.Description }}</td>
+          
+
+          <td><a href="{{ url_for('view_document', professional_id=professional.id) }}">View Document</a></td>
+          <td>{{ professional.status}}</td>
+   
+    
+
+      <td>
+        <form action="{{ url_for('approve_block1', id=professional.id) }}" method="post">
+    <input type="hidden" name="action" value="Accept">
+    <input type="submit" value="Accept">
+</form>
+
+<form action="{{ url_for('approve_block1', id=professional.id )}}" method="post">
+    <input type="hidden" name="action" value="Reject">
+    <input type="submit" value="Reject">
+</form>
+        
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}
+{% block style %}
+    <!-- Search Script -->
+    <script>
+        $(document).ready(function() {
+            $("#searchInput").on("keyup", function() {
+                var value = $(this).val().toLowerCase();
+                $("#bookingsTable tr").filter(function() {
+                    $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+                });
+            });
+        });
+    </script>
+{% endblock %}

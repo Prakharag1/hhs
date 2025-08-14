@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Feedabck
+{% endblock %}
+{% block content %}
+<h1 text-align = 'center'> Please submit your feedback</h1>
+
+       
+            <p><strong>Booking ID:</strong> {{ booking.id }}</p>
+            <p><strong>Booking Date:</strong> {{ booking.booking_date }}</p>
+            <p><strong>Service:</strong> {{ booking.service.name }}</p>
+            <p><strong>Professional:</strong> {{ booking.professional_service_username }}</p>
+            <form method="POST">
+            <label for="rating">Rating (1-5):</label>
+            <input type="number" name="rating" id="rating" min="1" max="5" required>
+            <br>
+            <label for="feedback">Feedback:</label>
+            <textarea name="feedback" id="feedback" rows="4" required></textarea>
+            <br>
+            <button type="submit">Submit Feedback</button>
+            <a href="{{ url_for('user_dashboard') }}">
+        </form>
+    </div>
+{% endblock %}
+
